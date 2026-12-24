@@ -19,10 +19,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Update README
-        run: bash .github/joke-of-the-day.sh
+        run: go run .github/joke-of-the-day.go
       - name: Commit and Push
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git commit -am "New joke of the day"
+          git add README.md
+          git commit -m "New joke of the day"
           git push
