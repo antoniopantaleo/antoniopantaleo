@@ -4,26 +4,26 @@ on:
     - cron: "0 0 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: joke-of-the-day
+  cancel-in-progress: false
+
 jobs:
   joke-of-the-day:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: checkout
-        uses: actions/checkout@v2
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get upgrade -y
-          sudo apt-get install curl jq perl -y
-      - name: update README
-        run: bash .github/joke-of-the-day.sh
-      - name: commit
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Update README
+        run: go run .github/joke-of-the-day.go
+      - name: Commit and Push
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git commit -am "New joke of the day"
-      - name: push
-        uses: ad-m/github-push-action@master
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: master
+          git add README.md
+          git commit -m "New joke of the day"
+          git push
