@@ -6,12 +6,12 @@
 <h1>Hi 👋 <br/> I'm Antonio Pantaleo</h1>
 </span>
 
-## 📆 Joke of the day <!-- script:start TODAY --> (01/01/2027) <!-- script:end TODAY -->
+## 📆 Joke of the day <!-- script:start TODAY --> (02/01/2027) <!-- script:end TODAY -->
 
 <!-- script:start JOKE -->
-**Programming is like sex.**
+**Why did the JavaScript heap close shop?**
 
-*Make one mistake and you end up supporting it for the rest of your life.*
+*It ran out of memory.*
 <!-- script:end JOKE -->
 
 
